@@ -1,0 +1,2085 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MedPlus Mart Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+
+            background-color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 1500px;
+        }
+
+        .sticky-second {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 56px;
+            z-index: 1030;
+        }
+
+        /* Card styling */
+        .carousel-item .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .carousel img {
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background-color: black;
+            border-radius: 50%;
+            padding: 15px;
+        }
+
+        /* Show 3 items */
+        .carousel-inner .carousel-item>div {
+            display: none;
+        }
+
+        .carousel-inner .carousel-item.active>div,
+        .carousel-inner .carousel-item-next>div,
+        .carousel-inner .carousel-item-prev>div {
+            display: block;
+        }
+
+        /* Arrow buttons */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 5%;
+        }
+
+        /* Dots */
+        .carousel-indicators [data-bs-target] {
+            background-color: #999;
+        }
+
+        .carousel-indicators .active {
+            background-color: red;
+        }
+
+        /* Top Nav Styling */
+        .navbar-brand img {
+            height: 40px;
+        }
+
+        .nav-icon-link {
+            color: #343a40;
+            font-size: 1.2rem;
+            padding: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Category Nav Styling */
+        .category-nav .nav-link {
+            color: #333;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 15px 10px !important;
+            border-bottom: 3px solid transparent;
+        }
+
+        .category-nav .nav-link:hover,
+        .category-nav .nav-link.active {
+            color: #ed1c24;
+            border-bottom: 3px solid #ed1c24;
+        }
+
+        /* Hero Search Section */
+        .search-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url('https://static2.medplusmart.com/live/webpwa/assets/home-banner-bg.png');
+            background-size: cover;
+            background-position: center;
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 5px 5px 5px 25px;
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            border: none;
+            width: 100%;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-btn {
+            background: #ed1c24;
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            transition: 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #ba161b;
+        }
+
+        /* Product Card Styling */
+        .offer-section {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 10px;
+        }
+
+        .card-img-top {
+            height: 180px;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .card-body {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* ADD */
+            flex-grow: 1;
+            /* ADD */
+        }
+
+        .card-body .btn {
+            margin-top: auto;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-img-container {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .card-img-container img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .carousel-item {
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .brand-name {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            height: 40px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .price-text {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .btn-add {
+            background-color: #ed1c24;
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            padding: 8px 0;
+        }
+
+        .btn-add:hover {
+            background-color: #ba161b;
+            color: white;
+        }
+
+        .badge-new {
+            font-size: 0.65rem;
+            vertical-align: middle;
+        }
+
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-card {
+            min-width: 200px;
+            flex: 0 0 auto;
+            border-radius: 10px;
+        }
+
+        .category-row {
+            display: flex;
+            gap: 15px;
+            justify-content: space-between;
+            flex-wrap: nowrap;
+        }
+
+        .category-card {
+            width: 120px;
+            border-radius: 20px;
+            padding: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .category-card p {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* COLORS */
+        .bg1 {
+            background: linear-gradient(135deg, #ff9a9e, #ff4b4b);
+        }
+
+        .bg2 {
+            background: linear-gradient(135deg, #00c9a7, #007c91);
+        }
+
+        .bg3 {
+            background: linear-gradient(135deg, #36d1dc, #5b86e5);
+        }
+
+        .bg4 {
+            background: linear-gradient(135deg, #8e9eab, #eef2f3);
+        }
+
+        .bg5 {
+            background: linear-gradient(135deg, #fbd786, #f7797d);
+        }
+
+        .bg6 {
+            background: linear-gradient(135deg, #f6d365, #fda085);
+        }
+
+        .bg7 {
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+        }
+
+        .bg8 {
+            background: linear-gradient(135deg, #56ccf2, #2f80ed);
+        }
+
+        .bg9 {
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+        }
+
+        .bg10 {
+            background: #e6e6fa;
+        }
+
+        .bg11 {
+            background: #f3e5f5;
+        }
+
+        .bg12 {
+            background: #e0f2f1;
+        }
+
+        .bg13 {
+            background: #e8f5e9;
+        }
+
+        .bg14 {
+            background: #fff3e0;
+        }
+
+        .bg15 {
+            background: #e1f5fe;
+        }
+
+        .bg16 {
+            background: #ede7f6;
+        }
+
+        .bg17 {
+            background: #fce4ec;
+        }
+
+        .category-wrapper {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        /* =========================
+       TOP OFFERS SCROLL STYLE
+       ========================= */
+
+        .scroll-wrapper {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+        }
+
+        .scroll-wrapper::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            /* ADD THIS */
+        }
+
+        .product-card {
+            min-width: 190px;
+            height: 100%;
+            /* ADD THIS */
+            border-radius: 12px;
+            flex-shrink: 0;
+            transition: 0.3s;
+            display: flex;
+            /* ADD */
+            flex-direction: column;
+            /* ADD */
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            height: 140px;
+            object-fit: contain;
+            padding: 10px;
+            flex-shrink: 0;
+            /* ADD */
+        }
+
+        .product-card h6 {
+            min-height: 40px;
+            font-size: 14px;
+        }
+
+        .quick-card {
+            padding: 18px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Background gradients */
+        .bg-pink {
+            background: linear-gradient(135deg, #f8cdda, #fbc2eb);
+        }
+
+        .bg-green {
+            background: linear-gradient(135deg, #c2e9fb, #a1c4fd);
+        }
+
+        .bg-purple {
+            background: linear-gradient(135deg, #e0c3fc, #c2e9fb);
+        }
+
+        /* Icon box */
+        .icon-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .top-offer-box {
+            background: #ffffff;
+            /* white box */
+            border-radius: 20px;
+            /* rounded corners */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            /* soft shadow */
+        }
+
+        .arrow-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            border: none;
+            background: white;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .arrow-btn.left {
+            left: -15px;
+        }
+
+        .arrow-btn.right {
+            right: -15px;
+        }
+
+        /* =========================
+   BEST SELLERS SECTION
+   ========================= */
+
+        .best-seller-box {
+            background: #ffffff;
+            /* white box */
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+        }
+
+        /* Scroll container */
+        .scroll-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Product cards */
+        .scroll-card {
+            min-width: 200px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .scroll-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Image styling */
+        .scroll-card img {
+            height: 150px;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        /* Text styles */
+        .scroll-card h6 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .scroll-card p {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        /* Button */
+        .scroll-card .btn {
+            font-size: 0.8rem;
+        }
+
+        /* =========================
+   ARROW BUTTONS
+   ========================= */
+
+        .scroll-btn {
+            position: absolute;
+            top: 40%;
+            transform: translateY(-50%);
+            background: #ffffff;
+            border: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .scroll-btn.left {
+            left: -15px;
+        }
+
+        .scroll-btn.right {
+            right: -15px;
+        }
+
+        .scroll-btn i {
+            font-size: 18px;
+        }
+
+        /* Hover effect */
+        .scroll-btn:hover {
+            background: #f1f1f1;
+        }
+
+        .why-card {
+            padding: 15px;
+        }
+
+        .why-card h6 {
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .why-card p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Icon Circle */
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: #f1f3f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #2f6dfc;
+        }
+
+        .healthy-carousel-box {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .healthy-title {
+            font-size: 42px;
+            font-weight: 800;
+            color: #f37021;
+            margin: 5px 0 15px;
+        }
+
+        .read-more {
+            color: #ed1c24;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        /* INDICATOR STYLE (dots) */
+        .custom-indicators {
+            position: absolute;
+            bottom: 10px;
+            left: 30px;
+            justify-content: flex-start;
+        }
+
+        .custom-indicators button {
+            width: 20px;
+            height: 5px;
+            border-radius: 10px;
+            background-color: #ccc;
+            border: none;
+        }
+
+        .custom-indicators .active {
+            background-color: #ed1c24;
+            width: 30px;
+        }
+
+        /* Prevent wrapping so image stays right */
+        .carousel-item .row {
+            flex-wrap: nowrap;
+        }
+
+        /* Ensure columns stay side-by-side */
+        .carousel-item .col-md-7 {
+            width: 60%;
+        }
+
+        .carousel-item .col-md-5 {
+            width: 40%;
+        }
+
+        /* Image styling */
+        .carousel-item img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item .row {
+                flex-wrap: wrap;
+                /* allow stacking on mobile */
+            }
+
+            .carousel-item .col-md-7,
+            .carousel-item .col-md-5 {
+                width: 100%;
+                text-align: center;
+            }
+
+            .carousel-item img {
+                margin-top: 20px;
+            }
+        }
+
+        .carousel-item .row {
+            display: flex !important;
+            flex-wrap: nowrap !important;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            font-size: 18px;
+            color: #888;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 5;
+            background: white;
+            border-radius: 50%;
+            padding: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .heart-icon:hover {
+            color: red;
+            transform: scale(1.2);
+        }
+
+        .scroll-card {
+            position: relative;
+        }
+
+        /* Heart icon */
+        .wishlist-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 18px;
+            color: #aaa;
+            cursor: pointer;
+            z-index: 5;
+            transition: 0.3s;
+        }
+
+        .wishlist-icon:hover {
+            color: red;
+        }
+
+        .product-card {
+            border-radius: 15px;
+            border: 1px solid #eee;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Heart circle */
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        /* Heart icon */
+        .wishlist-btn i {
+            color: #999;
+            font-size: 18px;
+        }
+
+        /* Active heart */
+        .wishlist-btn.active i {
+            color: red;
+        }
+
+        /* ================= APP SECTION ================= */
+        .app-section {
+            background: #f3f3f3;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* PHONE */
+        .phone-img {
+            width: 260px;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* GIRL IMAGE */
+        .girl-img {
+            position: absolute;
+            right: 40px;
+            bottom: 0;
+            width: 120px;
+        }
+
+        /* QR */
+        .qr-box {
+            position: absolute;
+            right: 120px;
+            top: 30px;
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 130px;
+        }
+
+        /* Scan text */
+        .scan-text {
+            display: block;
+            margin-top: 10px;
+            font-size: 22px;
+            font-weight: 600;
+            font-family: cursive;
+        }
+
+        /* TEXT */
+        .app-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .app-desc {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 25px;
+            max-width: 500px;
+        }
+
+        /* STORE BUTTONS */
+        .store-btn {
+            height: 50px;
+            cursor: pointer;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer-box {
+            background: #f5f5f5;
+            border-top: 1px solid #ddd;
+            border-radius: 15px;
+        }
+
+        /* CALL ICON */
+        .call-icon {
+            width: 55px;
+            height: 55px;
+            background: #e6f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-icon i {
+            color: #2f6dfc;
+            font-size: 22px;
+        }
+
+        /* INPUT */
+        .footer-input {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* SUBSCRIBE BUTTON */
+        .btn-danger {
+            border-radius: 50px;
+            padding: 10px 25px;
+        }
+
+        /* LINKS */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= MOBILE ================= */
+        @media(max-width:768px) {
+
+            .girl-img {
+                display: none;
+            }
+
+            .qr-box {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .app-title {
+                font-size: 28px;
+            }
+
+            .app-desc {
+                font-size: 15px;
+            }
+        }
+
+        body {
+            background: #f5f6f8;
+        }
+
+        /* MAIN BOX */
+        .app-banner {
+            background: #f1f3f6;
+            /* light grey like image */
+            border-radius: 20px;
+            padding: 40px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* faint city background */
+        .app-banner::before {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            background: url("https://static2.medplusmart.com/live/webpwa/assets/home-banner-bg.png") no-repeat bottom left;
+            background-size: contain;
+            opacity: 0.15;
+        }
+
+        /* LEFT SIDE */
+        .left-section {
+            gap: 40px;
+            z-index: 1;
+        }
+
+        .app-img {
+            height: 260px;
+        }
+
+        .qr-section {
+            margin-left: 10px;
+        }
+
+        .qr-img {
+            height: 120px;
+        }
+
+        .scan-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* RIGHT SIDE */
+        .right-section {
+            max-width: 500px;
+            text-align: left;
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .desc {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .available {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* STORE BUTTONS */
+        .store-buttons img {
+            height: 50px;
+            margin-right: 15px;
+            margin-top: 10px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+
+            .app-banner {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .left-section {
+                flex-direction: column;
+                margin-bottom: 20px;
+            }
+
+            .right-section {
+                text-align: center;
+            }
+
+            .app-img {
+                height: 200px;
+            }
+        }
+
+        /* ================= FOOTER ================= */
+        .footer-box {
+            background: #f5f5f5;
+            border-top: 1px solid #ddd;
+            border-radius: 15px;
+        }
+
+        /* CALL ICON */
+        .call-icon {
+            width: 55px;
+            height: 55px;
+            background: #e6f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-icon i {
+            color: #2f6dfc;
+            font-size: 22px;
+        }
+
+        /* INPUT */
+        .footer-input {
+            border: none;
+            border-bottom: 1px solid #ccc;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* SUBSCRIBE BUTTON */
+        .btn-danger {
+            border-radius: 50px;
+            padding: 10px 25px;
+        }
+
+        /* LINKS */
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-size: 14px;
+        }
+
+        .footer-links a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= MOBILE ================= */
+        @media(max-width:768px) {
+
+            .girl-img {
+                display: none;
+            }
+
+            .qr-box {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .app-title {
+                font-size: 28px;
+            }
+
+            .app-desc {
+                font-size: 15px;
+            }
+        }
+
+        .why-section {
+            background: url('https://static2.medplusmart.com/live/webpwa/assets/services-we-offer-bg.dc86d537b43c1cada7fd.png') no-repeat center;
+            background-size: cover;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FIRST NAV BAR -->
+    <nav class="navbar sticky-top navbar-expand-lg bg-white border-bottom py-2">
+        <div class="container-fluid px-4">
+            <div class="d-flex align-items-center">
+                <a class="navbar-brand" href="#">
+                    <img src="https://static2.medplusmart.com/live/webpwa/assets/mart-identity-cssbg.d6382397831e78dfad81.svg"
+                        alt="Logo">
+                </a>
+                <div class="d-none d-md-flex align-items-center border-start ps-3 ms-3">
+                    <i class="fa-solid fa-location-dot text-danger me-2"></i>
+                    <div style="line-height: 1.2;">
+                        <small class="fw-bold d-block">Your Location....</small>
+                        <small class="text-muted" style="font-size: 0.7rem;">Home Delivery & Store Pickup
+                            Available</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ms-auto d-flex align-items-center">
+                <a href="#" class="nav-icon-link d-none d-sm-inline"><i class="fa-solid fa-cloud-arrow-up"></i></a>
+                <a href="#" class="nav-icon-link"><i class="fa-solid fa-phone"></i></a>
+                <a href="#" class="nav-icon-link d-none d-sm-inline"><i class="fa-solid fa-store"></i></a>
+                <a href="#" class="nav-icon-link position-relative">
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+                <a href="#" class="nav-icon-link position-relative me-3">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        style="font-size: 0.6rem;">0</span>
+                </a>
+                <a href="#" class="btn btn-outline-dark border-0 fw-bold d-none d-md-inline" style="font-size: 0.9rem;">
+                    Login / Sign Up <i class="fa-solid fa-user"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECOND NAV BAR -->
+    <nav class="navbar sticky-second navbar-expand-lg bg-body-tertiary border-bottom border-3 py-0">
+        <div class="container-fluid">
+            <a class="navbar-brand text-danger" href="#">☰ Health Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+                aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav">
+                    <a class="nav-link active" aria-current="page" href="#">Pharmacy</a>
+                    <a class="nav-link text-dark" href="#">Diagnostics</a>
+                    <a class="nav-link text-dark" href="#">Doctors</a>
+                    <a class="nav-link text-dark" href="#">MedPlus Advantage<span
+                            class="badge bg-success badge-new">NEW</span></a>
+                    <a class="nav-link text-dark" href="#">MedPlus Playback Points</a>
+                    <a class="nav-link text-dark" href="#">Promotions</a>
+                    <a class="nav-link text-dark" href="#">Opportunities<span
+                            class="badge bg-success badge-new">NEW</span></a>
+                    <a class="nav-link text-dark" href="#">Healthy Life</a>
+
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SEARCH BAR -->
+    <section class="search-section">
+        <div class="container">
+            <h2 class="text-white mb-3 fw-light">Search Medicines / General Products</h2>
+            <div class="search-box">
+                <input type="text" placeholder="Search for... Medicines, Brands, etc.">
+                <button class="search-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIRST COROUSAL -->
+    <div class="container my-4">
+
+        <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                <!--  SLIDE 1 -->
+                <div class="carousel-item active">
+                    <div class="d-flex">
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/5232769d17af5e9e1f0c7e324af8c0f4.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/f4bc097b4bab0979568fb09d5b220d1a.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/9a03a39140b227f4e1fdcdce1352e7a7.jpg"
+                                class="w-100">
+                        </div>
+                    </div>
+                </div>
+
+                <!--  SLIDE 2 -->
+                <div class="carousel-item">
+                    <div class="d-flex">
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/40fc60ce2971c56da583c71bb0e989e8.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/c17200de19b81c2fac6ac09ff32af7f5.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/cef7b1b1b0991b919e1a199a5463fcd5.jpg"
+                                class="w-100">
+                        </div>
+                    </div>
+                </div>
+
+                <!--  SLIDE 3 -->
+                <div class="carousel-item">
+                    <div class="d-flex">
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/a8194abfbe14bf6621eb0a0af0398946.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/5232769d17af5e9e1f0c7e324af8c0f4.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/f4bc097b4bab0979568fb09d5b220d1a.jpg"
+                                class="w-100">
+                        </div>
+                        <div class="col-4 px-2">
+                            <img src="https://static2.medplusmart.com/live/bannerImage/Mart/9a03a39140b227f4e1fdcdce1352e7a7.jpg"
+                                class="w-100">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ARROWS -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SHOP BY CATEGORY -->
+    <div class="container my-4">
+
+        <!-- HEADING OUTSIDE -->
+        <h4 class="mb-3 fw-semibold">Shop by Category</h4>
+
+        <!-- WHITE BOX -->
+        <div class="category-wrapper p-3">
+            <!-- ROW 1 -->
+            <div class="category-row">
+
+                <div class="category-item">
+                    <div class="category-card bg1">
+                        <img src="https://static2.medplusmart.com/live/webpwa/images/common/new-pharmacy-cat-icn.png">
+                    </div>
+                    <p>Pharmacy</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg2">
+                        <img src="https://static2.medplusmart.com/live/webpwa/images/common/new-lab-tests-cat-icn.png">
+                    </div>
+                    <p>Diagnostics</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg3">
+                        <img src="https://static2.medplusmart.com/live/webpwa/images/common/new-doctors-cat-icn.png">
+                    </div>
+                    <p>Doctors</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg4">
+                        <img
+                            src="https://static2.medplusmart.com/live/webpwa/images/common/new-medplus-advantage-cat-icn.png">
+                    </div>
+                    <p>MedPlus Advantage</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg5">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/858f53ec817a8eefa21ac701034c2d15.png">
+                    </div>
+                    <p>Factory Direct</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg6">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/e92fa67f27b7f0843bc18a7a2a796969.png">
+                    </div>
+                    <p>Gift Store</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg7">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/75bdcea6839cf5f54de5cf5fd3d53cbc.png">
+                    </div>
+                    <p>Baby Needs</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg8">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/a78323862122f4f26d627836cbced963.png">
+                    </div>
+                    <p>Personal Care</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg9">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/fd42352a841d362fe723460313d596ca.png">
+                    </div>
+                    <p>Women Care</p>
+                </div>
+
+            </div>
+
+            <!-- ROW 2 -->
+            <div class="category-row mt-4">
+
+                <div class="category-item">
+                    <div class="category-card bg10">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/8a40e007b3c645976f4779e55a19e477.png">
+                    </div>
+                    <p>Health & Nutrition</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg11">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/5b9b593d584b7b6b9c3da9c230c09380.png">
+                    </div>
+                    <p>OTC & Health Needs</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg12">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/05c2df80b07d1ca3d1e3488e8b2609f3.png">
+                    </div>
+                    <p>Vitamins</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg13">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/a5a8bcb90ea93dc1b39c83ae5265ee6d.png">
+                    </div>
+                    <p>Diabetic Needs</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg14">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/7e698c3350f45f6d9f4ad941b0edb96d.png">
+                    </div>
+                    <p>Household Needs</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg15">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/e3db1e738c7f8f6840b40bfc1eea02a4.png">
+                    </div>
+                    <p>Ayurvedic</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg16">
+                        <img
+                            src="https://static2.medplusmart.com/live/bannerImage/Mart/ab6a3167048494b854346bc48b550d61.png">
+                    </div>
+                    <p>Fashion & Lifestyle</p>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-card bg17">
+                        <img
+                            src="https://static2.medplusmart.com/live/webpwa/images/common/categoryBanner/COMBO_10001.png">
+                    </div>
+                    <p>Combo Products</p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- QUICK ORDER & HELP -->
+    <div class="container my-4">
+        <h5 class="fw-bold mb-3">Quick Order & Help</h5>
+
+        <div class="row g-3">
+
+            <!-- Card 1 -->
+            <div class="col-md-4">
+                <div class="quick-card bg-pink d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box bg-success text-white">
+                            <i class="bi bi-prescription2"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Upload for Order</h6>
+                            <small>Get a call back</small>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4">
+                <div class="quick-card bg-green d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box bg-success text-white">
+                            <i class="bi bi-whatsapp"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Want to Order?</h6>
+                            <small>Start a WhatsApp chat</small>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-4">
+                <div class="quick-card bg-purple d-flex align-items-center justify-content-between">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-box bg-warning text-white">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0">Need help with Ordering</h6>
+                            <small>Call 040 6700 6700</small>
+                        </div>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TOP OFFERS -->
+    <div class="container py-5">
+        <h5 class="mb-3 fw-bold">Top Offers</h5>
+
+        <div class="top-offer-box position-relative p-3">
+
+            <!-- LEFT ARROW -->
+            <button class="arrow-btn left" onclick="scrollTopOffers(-300)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <!-- SCROLL AREA -->
+            <div class="scroll-wrapper" id="topOfferScroll">
+                <div class="scroll-row">
+
+                    <!-- CARD 1 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_1d262b9_/NIVE0038_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">NIVEA INDIA PVT LTD</small>
+                            <h6>NIVEA NOURISHING BODY MILK</h6>
+                            <p>₹440 MRP <del>550</del><br>(Save 20%)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 2 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_eb3e787_/FEEL0029_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">MEDPLUS</small>
+                            <h6>FEELSURE BEDBATH WIPES 10S</h6>
+                            <p>₹58 MRP <del>299</del><br>(Save 80.60%)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_52269b_/PAMP0087_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">P&G</small>
+                            <h6>PAMPERS BABY PANTS 86S</h6>
+                            <p>₹950.94 MRP <del>1170.94</del><br>(Save ₹220)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 4 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_bdbd530_/LITT0024_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">PIRAMAL</small>
+                            <h6>LITTLES BABY WIPES</h6>
+                            <p>₹95 MRP <del>190</del><br>(Save 50%)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 5 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_ffaa31a_/SENS0267_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">MEDPLUS</small>
+                            <h6>SENSOCURE MOUTHWASH 250ML</h6>
+                            <p>₹109 MRP <del>259</del><br>(Save 57.92%)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 6 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_588580_/WHIS0029_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">P&G</small>
+                            <h6>WHISPER ULTRA CLEAN XL</h6>
+                            <p>₹349 MRP <del>399</del><br>(Save ₹50)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                    <!-- CARD 7 -->
+                    <div class="card scroll-card shadow-sm">
+                        <div class="wishlist-btn" onclick="toggleHeart(this)">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <img src="https://static2.medplusmart.com/products/_5fe212_/PEAR0025_S.jpg"
+                            class="card-img-top">
+                        <div class="card-body p-2">
+                            <small class="text-muted">HUL</small>
+                            <h6>PEARS SOAP 3x125G</h6>
+                            <p>₹187 MRP <del>203</del><br>(Save ₹16)</p>
+                            <button class="btn btn-danger w-100 btn-sm rounded-pill">Add To Cart</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT ARROW -->
+                <button class="arrow-btn right" onclick="scrollTopOffers(300)">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SUPRADYN IMAGE -->
+    <div class="container">
+        <div class="row">
+            <img class="rounded-5 mt-4 mb-3"
+                src="https://static2.medplusmart.com/live/bannerImage/Mart/eb417c19343dd70e4112222e00c90bd4.jpg"
+                alt="" />
+        </div>
+    </div>
+
+    <!-- BEST SELLERS -->
+    <div class="container py-5">
+        <h5 class="mb-3 fw-bold">Best Sellers</h5>
+
+        <div class="best-seller-box p-3">
+
+            <!-- LEFT ARROW -->
+            <button class="scroll-btn left" onclick="scrollBest(-300)">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <!-- RIGHT ARROW -->
+            <button class="scroll-btn right" onclick="scrollBest(300)">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+
+            <div class="scroll-container" id="bestScroll">
+
+                <!-- CARD 1 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_671b80_/PAMP0179_S.jpg">
+                    <div class="card-body p-2">
+                        <small>P&G</small>
+                        <h6>Pampers Premium Care Pants M 54S</h6>
+                        <p>₹1226 <del>1299</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_2cb09cc_/KIDD0114_S.jpg">
+                    <div class="card-body p-2">
+                        <small>MedPlus</small>
+                        <h6>Kiddos Top to Toe Body Wash</h6>
+                        <p>₹109 <del>299</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_52269b_/PAMP0087_S.jpg">
+                    <div class="card-body p-2">
+                        <small>HUL</small>
+                        <h6>Horlicks Diabetes Plus Vanilla</h6>
+                        <p>₹1424 <del>1650</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 4 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_bdbd530_/LITT0024_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Piramal</small>
+                        <h6>Littles Baby Wipes 80S</h6>
+                        <p>₹95 <del>190</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 5 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_588580_/WHIS0029_S.jpg">
+                    <div class="card-body p-2">
+                        <small>P&G</small>
+                        <h6>Whisper Ultra Clean XL</h6>
+                        <p>₹349 <del>399</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_a60ff9_/COMP0024_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Zydus</small>
+                        <h6>Complan Chocolate 500GM</h6>
+                        <p>₹289 <del>306</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 7 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_9612b4_/COMP0018_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Zydus</small>
+                        <h6>Complan Kesar Badam</h6>
+                        <p>₹316 <del>333</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 8 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/HEAD0014_S.jpg">
+                    <div class="card-body p-2">
+                        <small>P&G</small>
+                        <h6>Head & Shoulders Cool Menthol</h6>
+                        <p>₹199</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 9 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/HEAD0015_S.jpg">
+                    <div class="card-body p-2">
+                        <small>P&G</small>
+                        <h6>Anti Hairfall Shampoo</h6>
+                        <p>₹199</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 10 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/HEAD0017_S.jpg">
+                    <div class="card-body p-2">
+                        <small>P&G</small>
+                        <h6>Smooth & Silky Shampoo</h6>
+                        <p>₹199</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 11 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/PANT0074_S.jpg">
+                    <div class="card-body p-2">
+                        <small>P&G</small>
+                        <h6>Pantene Hair Fall Control</h6>
+                        <p>₹173</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 12 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/KS_20002_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Godrej</small>
+                        <h6>Kamasutra Ribbed Condoms</h6>
+                        <p>₹200</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 13 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/KS_D0002_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Godrej</small>
+                        <h6>Kamasutra Dotted</h6>
+                        <p>₹120</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 14 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_8b324b_/HIMA0104_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Himalaya</small>
+                        <h6>Baby Lotion 200ML</h6>
+                        <p>₹210</p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+
+                <!-- CARD 15 -->
+                <div class="card scroll-card shadow-sm">
+                    <i class="bi bi-heart-fill wishlist-icon"></i>
+                    <img src="https://static2.medplusmart.com/products/_be50c42_/SUGA0026_S.jpg">
+                    <div class="card-body p-2">
+                        <small>Zydus</small>
+                        <h6>Sugar Free Gold Tablets</h6>
+                        <p>₹296 <del>300</del></p>
+                        <button class="btn btn-danger w-100 btn-sm rounded-pill">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGES -->
+    <div class="container">
+        <div class="row">
+            <img class="rounded-5 mt-3 mb-3"
+                src="https://static2.medplusmart.com/live/bannerImage/Mart/5ddd989b362e835fa9413fa2895b27ca.jpg"
+                alt="" />
+            <img class="rounded-5 mt-3 mb-3"
+                src="https://static2.medplusmart.com/live/bannerImage/Mart/ebe37c82871aca1255e070f060fac180.jpg"
+                alt="" />
+            <img class="rounded-5 mt-3 mb-3"
+                src="https://static2.medplusmart.com/live/bannerImage/Mart/8846dc767192ebd2577fd9071acad7b0.jpg"
+                alt="" />
+            <img class="rounded-5 mt-3 mb-3"
+                src="https://static2.medplusmart.com/live/bannerImage/Mart/8bae5a53ec30356b981795c5fd0bea69.jpg"
+                alt="" />
+            <img class="rounded-5 mt-3 mb-3"
+                src="https://static2.medplusmart.com/live/bannerImage/Mart/9408c8972687b64870df28d621467762.jpg"
+                alt="" />
+        </div>
+    </div>
+
+    <!-- WHY MEDPLUSMART -->
+    <div class="container py-5 why-section">
+        <h4 class="fw-bold mb-4">Why MedPlusMart</h4>
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <div class="why-card">
+                    <div class="icon-circle">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h6>100% Safe & Secure</h6>
+                    <p>We take all safety and hygiene measures to keep our customers safe.</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="why-card">
+                    <div class="icon-circle">
+                        <i class="bi bi-file-earmark-medical"></i>
+                    </div>
+                    <h6>Click and Pick</h6>
+                    <p>Click to buy a range of products across categories</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="why-card">
+                    <div class="icon-circle">
+                        <i class="bi bi-truck"></i>
+                    </div>
+                    <h6>Home Delivery</h6>
+                    <p>We offer convenient home delivery of medicines & general goods</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="why-card">
+                    <div class="icon-circle">
+                        <i class="bi bi-award"></i>
+                    </div>
+                    <h6>Unlimited Health Records</h6>
+                    <p>Save all your health records (Medical Records...)</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- HEALTHY LIFE -->
+    <div class="container py-4">
+        <div class="healthy-carousel-box">
+
+            <div id="healthyCarousel" class="carousel slide" data-bs-ride="carousel">
+
+                <!-- INDICATORS -->
+                <div class="carousel-indicators custom-indicators">
+                    <button type="button" data-bs-target="#healthyCarousel" data-bs-slide-to="0"
+                        class="active"></button>
+                    <button type="button" data-bs-target="#healthyCarousel" data-bs-slide-to="1"></button>
+                </div>
+
+                <!-- SLIDES -->
+                <div class="carousel-inner">
+
+                    <!-- SLIDE 1 -->
+                    <div class="carousel-item active">
+                        <div class="row align-items-center p-4">
+
+                            <div class="col-md-7">
+                                <small class="text-muted">Information You can Use for a</small>
+                                <h1 class="healthy-title">HEALTHY LIFE</h1>
+
+                                <h5>How CRP Testing Helps Detect Inflammation in the Body</h5>
+                                <small class="text-muted">by MedPlus Team, April 10, 2026</small>
+
+                                <p class="mt-2">
+                                    Inflammation is a natural and essential process that helps the body
+                                    protect
+                                    itself...
+                                </p>
+
+                                <a href="#" class="read-more">Read more →</a>
+                            </div>
+
+                            <div class="col-md-5 text-end">
+                                <img src="https://hop.sg/wp-content/uploads/2023/09/partner-collab.png"
+                                    class="img-fluid">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SLIDE 2 -->
+                    <div class="carousel-item">
+                        <div class="row align-items-center p-4">
+
+                            <div class="col-md-7">
+                                <small class="text-muted">Information You can Use for a</small>
+                                <h1 class="healthy-title">HEALTHY LIFE</h1>
+
+                                <h5>Early Signs of Liver Cancer: What to Watch Out For</h5>
+                                <small class="text-muted">by MedPlus Team, April 06, 2026</small>
+
+                                <p class="mt-2">
+                                    Liver cancer is a serious condition that often develops silently in
+                                    early
+                                    stages...
+                                </p>
+
+                                <a href="#" class="read-more">Read more →</a>
+                            </div>
+
+                            <div class="col-md-5 text-end">
+                                <img src="https://hop.sg/wp-content/uploads/2023/09/partner-collab.png"
+                                    class="img-fluid">
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DOWNLOAD SECTION -->
+    <div class="container my-5">
+
+        <div class="app-banner d-flex align-items-center justify-content-between">
+
+            <!-- LEFT SIDE (IMAGE + QR) -->
+            <div class="left-section d-flex align-items-center">
+                <img src="https://static2.medplusmart.com/live/webpwa/assets/download-app.3bd6c30cfa0c34643e3f.png"
+                    class="app-img">
+
+                <div class="qr-section text-center">
+                    <img src="https://static2.medplusmart.com/live/webpwa/assets/medplusQR.8d6a73db4c25e95b67f7.png"
+                        class="qr-img">
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE CONTENT -->
+            <div class="right-section">
+                <h2 class="title">Download Our App Now</h2>
+
+                <p class="desc">
+                    Buy general store products and medicines from<br>
+                    your mobile at anytime, anywhere
+                </p>
+
+                <p class="available">Available on:</p>
+
+                <div class="store-buttons">
+                    <img
+                        src="https://static2.medplusmart.com/live/webpwa/assets/Google_Play_Store-cssbg.5e8a3ffbb5024c236295.svg">
+                    <img
+                        src="https://static2.medplusmart.com/live/webpwa/assets/App_Store-cssbg.7cefae321292192d26cb.svg">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-box p-4">
+
+        <div class="row align-items-center">
+
+            <!-- LEFT -->
+            <div class="col-md-4 d-flex align-items-center gap-3">
+                <div class="call-icon">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div>
+                    <small>Need any help?</small>
+                    <h5 class="mb-0">040-67006700</h5>
+                </div>
+            </div>
+
+            <!-- CENTER -->
+            <div class="col-md-5">
+                <p class="mb-1">Subscribe for</p>
+                <h6>Latest Offers</h6>
+                <input type="text" placeholder="Your email address here" class="form-control footer-input">
+            </div>
+
+            <!-- RIGHT -->
+            <div class="col-md-3 text-end">
+                <button class="btn btn-danger rounded-pill px-4">Subscribe</button>
+            </div>
+
+        </div>
+
+        <!-- LINKS -->
+        <div class="mt-3 footer-links">
+            <a href="#">About Us</a>
+            <a href="#">FAQs</a>
+            <a href="#">Locate A MedPlus Store</a>
+            <a href="#">Track Orders</a>
+            <a href="#">Browse All Brands</a>
+            <a href="#">Customer Feedback</a>
+            <a href="#">Community Delivery</a>
+            <a href="#">Bulk Order</a>
+            <a href="#">Contact Us</a>
+        </div>
+    </div>
+
+    <script>
+        function scrollTopOffers(value) {
+            document.getElementById("topOfferScroll").scrollBy({
+                left: value,
+                behavior: "smooth"
+            });
+        }
+
+        function toggleHeart(el) {
+            el.classList.toggle("bi-heart");
+            el.classList.toggle("bi-heart-fill");
+
+            if (el.classList.contains("bi-heart-fill")) {
+                el.style.color = "red";
+            } else {
+                el.style.color = "#888";
+            }
+        }
+    </script>
+
+    <script>
+        function toggleHeart(el) {
+            el.classList.toggle("active");
+
+            const icon = el.querySelector("i");
+
+            if (el.classList.contains("active")) {
+                icon.classList.remove("bi-heart");
+                icon.classList.add("bi-heart-fill");
+            } else {
+                icon.classList.remove("bi-heart-fill");
+                icon.classList.add("bi-heart");
+            }
+        }
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
